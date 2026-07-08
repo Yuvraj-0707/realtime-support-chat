@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Support Desk Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <div class="theme-toggle-container">
+        <button id="theme-toggle-btn" title="Toggle Light/Dark View">🌙 Dark Mode</button>
+    </div>
+
+    <div class="chat-container">
+        <div id="join-container" class="form-container">
+            <h2>Customer Support Desk</h2>
+            <p class="subtitle">Please fill out your ticket details to connect with an agent.</p>
+            
+            <input type="text" id="username-input" placeholder="Full Name *" required />
+            <input type="email" id="email-input" placeholder="Email Address *" required />
+            <input type="tel" id="phone-input" placeholder="Phone Number (Optional)" />
+            <input type="text" id="subject-input" placeholder="Issue Subject (e.g. Payment Failed) *" required />
+            
+            <select id="room-input">
+                <option value="General Support">General Support</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="Billing">Billing</option>
+                <option value="Sales">Sales</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Account Recovery">Account Recovery</option>
+            </select>
+
+            <div class="intake-attachment">
+                <label for="intake-file" class="intake-file-label">📎 Attach Initial Screenshot</label>
+                <input type="file" id="intake-file" accept="image/*" />
+                <span id="intake-file-name">No file selected</span>
+            </div>
+
+            <button id="join-btn">Start Support Session</button>
+        </div>
+
+        <div id="chat-window" class="chat-window hidden">
+            <div class="chat-header">
+                <div class="header-left">
+                    <h3 id="room-title">Department: General Support</h3>
+                    <p id="subject-display">Subject: Loading...</p>
+                </div>
+                <div class="status-badge"><span class="dot"></span> Online</div>
+            </div>
+            
+            <div id="message-container" class="message-container">
+                </div>
+
+            <div id="typing-indicator" class="typing-indicator hidden">Agent is typing...</div>
+
+            <div class="chat-footer">
+                <label for="file-input" class="footer-icon-btn" title="Attach Screenshots/Media">📎</label>
+                <input type="file" id="file-input" accept="image/*,video/*" style="display: none;" />
+                
+                <button id="emoji-btn" class="footer-icon-btn" title="Select Emoji">😊</button>
+                <div id="emoji-dropdown" class="emoji-dropdown hidden">
+                    <span>😊</span><span>😂</span><span>👍</span><span>❤️</span><span>🙏</span><span>👋</span><span>😮</span><span>😢</span><span>🔥</span><span>💡</span>
+                </div>
+
+                <input type="text" id="message-input" placeholder="Type your message..." autocomplete="off" />
+                <button id="send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

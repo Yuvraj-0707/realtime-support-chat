@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Helpdesk Gate</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gate-box { display: flex; flex-direction: column; gap: 20px; padding: 40px; text-align: center; }
+        .gate-btn { padding: 15px; font-size: 16px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; color: white; transition: background 0.2s; }
+        .customer-btn { background: #007bff; }
+        .customer-btn:hover { background: #0056b3; }
+        .agent-btn { background: #28a745; }
+        .agent-btn:hover { background: #218838; }
+    </style>
+</head>
+<body class="light-theme">
+    <div class="chat-container" style="height: auto;">
+        <div class="gate-box">
+            <h2>Enterprise Support Portal</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">Select your workspace window to proceed:</p>
+            <button class="gate-btn customer-btn" onclick="window.location.href='customer.html'">Open Customer Chat Client</button>
+            <button class="gate-btn agent-btn" onclick="window.location.href='agent.html'">Open Support Agent Dashboard</button>
+        </div>
+    </div>
+</body>
+</html>

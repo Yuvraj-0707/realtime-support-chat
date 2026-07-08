@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Agent Live Command Center</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom layout optimization to override standard customer viewport size */
+        body { padding: 20px; }
+        .agent-dashboard-container {
+            display: flex;
+            background: var(--card-bg);
+            width: 900px;
+            height: 700px;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        /* Ticket Queue Sidebar Navigation */
+        .ticket-sidebar {
+            width: 300px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-color);
+        }
+        .sidebar-header {
+            padding: 20px;
+            background: #28a745;
+            color: white;
+        }
+        .sidebar-header h2 { font-size: 18px; }
+        .ticket-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ticket-card {
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+        .ticket-card:hover { transform: translateY(-2px); border-color: #28a745; }
+        .ticket-card.active { border-left: 5px solid #28a745; background: rgba(40, 167, 69, 0.05); }
+        .ticket-card h4 { font-size: 14px; margin-bottom: 4px; color: var(--text-main); }
+        .ticket-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
+        .ticket-badge { font-size: 10px; font-weight: bold; padding: 2px 6px; background: #007bff; color: white; border-radius: 4px; display: inline-block; }
+        
+        /* Main Right-Side Live Workspace */
+        .workspace-panel { flex: 1; display: flex; flex-direction: column; background: var(--card-bg); }
+        .placeholder-message { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; color: var(--text-muted); gap: 10px; }
+    </style>
+</head>
+<body class="light-theme">
+
+    <div class="theme-toggle-container">
+        <button id="theme-toggle-btn">🌙 Dark Mode</button>
+    </div>
+
+    <div class="agent-dashboard-container">
+        
+        <div class="ticket-sidebar">
+            <div class="sidebar-header">
+                <h2>Live Tickets Queue</h2>
+                <p style="font-size: 11px; opacity: 0.9;">Monitoring incoming client handshakes</p>
+            </div>
+            <div id="ticket-list" class="ticket-list">
+                </div>
+        </div>
+
+        <div class="workspace-panel">
+            <div id="agent-placeholder" class="placeholder-message">
+                <span style="font-size: 40px;">🛡️</span>
+                <h3>Agent Workspace Active</h3>
+                <p>Select an incoming customer ticket card from the sidebar queue to start troubleshooting.</p>
+            </div>
+
+            <div id="chat-window" class="chat-window hidden">
+                <div class="chat-header" style="background: #28a745;">
+                    <div class="header-left">
+                        <h3 id="room-title">Assigned Room: General Support</h3>
+                        <p id="subject-display">Client: Loading...</p>
+                    </div>
+                    <div class="status-badge"><span class="dot"></span> Connected</div>
+                </div>
+                
+                <div id="message-container" class="message-container">
+                    </div>
+
+                <div id="typing-indicator" class="typing-indicator hidden">Customer is typing...</div>
+
+                <div class="chat-footer">
+                    <label for="file-input" class="footer-icon-btn" title="Send screenshots/patch files">📎</label>
+                    <input type="file" id="file-input" accept="image/*" style="display: none;" />
+                    
+                    <button id="emoji-btn" class="footer-icon-btn">😊</button>
+                    <div id="emoji-dropdown" class="emoji-dropdown hidden">
+                        <span>😊</span><span>👍</span><span>❤️</span><span>🙏</span><span>👋</span><span>🔥</span>
+                    </div>
+
+                    <input type="text" id="message-input" placeholder="Type reply to client ticket..." autocomplete="off" />
+                    <button id="send-btn" style="background: #28a745;">Send Reply</button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
