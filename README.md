@@ -1,9 +1,9 @@
 # Enterprise Helpdesk & Customer Support Desk System
 
 ### Intern Information
-* **Intern ID:** [YOUR_INTERN_ID_HERE]
-* **Full Name:** [YOUR_FULL_NAME_HERE]
-* **No. of Weeks:** [NUMBER_OF_WEEKS_HERE]
+* **Intern ID:** CITS4638
+* **Full Name:** Yuvraj
+* **No. of Weeks:** 1 Week
 * **Project Name:** Enterprise Helpdesk Portal with Persistent Data Engine
 
 ---
